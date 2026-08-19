@@ -269,6 +269,50 @@
   .typing i{width:7px;height:7px;border-radius:50%;background:#8f8a80;animation:blink 1.3s infinite}
   .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
   @keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+  /* ── MÉTODO DE PAGO ── */
+  .paysec{position:relative;overflow:hidden;scroll-margin-top:64px}
+  .paysec::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 110% at 15% 0,rgba(200,162,74,.13),transparent 58%);pointer-events:none}
+  .paysec .wrap{position:relative;z-index:2}
+  .pay-head{text-align:center;max-width:56ch;margin:0 auto}
+  .pay-head .eyebrow{display:block;margin-bottom:14px}
+  .pay-head h2{font-size:clamp(1.9rem,4.6vw,3rem);color:#fff}
+  .pay-head p{margin-top:14px;color:#b6b1a6;font-weight:300;font-size:1.02rem}
+
+  .pay-card{margin:38px auto 0;max-width:640px;border:1px solid var(--line-d);border-radius:22px;background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.012));padding:30px 26px;box-shadow:0 50px 100px -60px rgba(0,0,0,.8)}
+  .pay-bank{display:flex;align-items:center;gap:14px;padding-bottom:22px;border-bottom:1px solid var(--line-d)}
+  .pay-bank .ic{width:46px;height:46px;border-radius:12px;border:1px solid rgba(200,162,74,.4);background:var(--gold-dim);color:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+  .pay-bank b{display:block;color:#fff;font-weight:600;font-size:1.05rem;line-height:1.25}
+  .pay-bank span{display:block;color:#9c968b;font-size:.82rem;font-weight:300;margin-top:2px}
+
+  .pay-fields{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
+  .pay-field{border:1px solid var(--line-d);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.02);transition:border-color .4s var(--ease),background .4s var(--ease)}
+  .pay-field:hover{border-color:rgba(200,162,74,.34);background:rgba(200,162,74,.045)}
+  .pay-field .lbl{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-deep);font-weight:700}
+  .pay-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:9px}
+  .pay-val{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace;font-size:clamp(.94rem,2.8vw,1.16rem);color:#fff;letter-spacing:.02em;word-break:break-all;line-height:1.3}
+  .copybtn{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);background:transparent;border:1px solid rgba(200,162,74,.42);border-radius:999px;padding:9px 15px;cursor:pointer;transition:.3s var(--ease)}
+  .copybtn:hover{background:var(--gold);color:#231a06;border-color:var(--gold)}
+  .copybtn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+  .copybtn.ok{background:var(--gold);color:#231a06;border-color:var(--gold)}
+
+  .pay-holder{margin-top:22px;padding-top:20px;border-top:1px solid var(--line-d);display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .pay-holder .k{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:#8f8a80;font-weight:700}
+  .pay-holder .v{color:#efe9dd;font-weight:500;font-size:.98rem}
+
+  .pay-steps{margin:38px auto 0;max-width:640px;display:grid;grid-template-columns:1fr;gap:2px}
+  .pay-step{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:flex-start;padding:15px 12px;border-radius:12px;transition:background .35s var(--ease)}
+  .pay-step:hover{background:rgba(255,255,255,.03)}
+  .pay-step .n{width:38px;height:38px;border-radius:50%;border:1px solid rgba(200,162,74,.4);background:var(--gold-dim);color:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:1.3rem;line-height:1;flex-shrink:0}
+  .pay-step b{display:block;color:#fff;font-weight:600;font-size:1rem}
+  .pay-step span{display:block;color:#b6b1a6;font-size:.9rem;font-weight:300;margin-top:2px}
+
+  .pay-note{margin:32px auto 0;max-width:640px;font-size:.84rem;color:#9c968b;font-weight:300;border-left:2px solid var(--gold-deep);padding-left:14px;line-height:1.6}
+  .pay-note b{color:#d8d3c8;font-weight:600}
+  @media(max-width:560px){
+    .pay-row{flex-direction:column;align-items:stretch;gap:12px}
+    .copybtn{justify-content:center;width:100%;padding:11px 15px}
+  }
 </style>
 </head>
 <body>
@@ -540,6 +584,77 @@
     </div>
   </section>
 
+  <!-- MÉTODO DE PAGO -->
+  <section class="band dark paysec" id="pago" style="background:linear-gradient(180deg,#0e0e10,#161619)">
+    <div class="wrap narrow">
+      <div class="pay-head rv">
+        <span class="eyebrow">Empecemos</span>
+        <h2>Método de pago</h2>
+        <p>Confirmás la seña por transferencia y arrancamos con el desarrollo el mismo día. Sin contratos largos ni trámites: transferís, me avisás y el sistema entra en producción.</p>
+      </div>
+
+      <div class="pay-card rv d1">
+        <div class="pay-bank">
+          <span class="ic">⇄</span>
+          <div>
+            <b>Transferencia bancaria o billetera virtual</b>
+            <span>Copiá el CVU o el alias desde tu app y transferí</span>
+          </div>
+        </div>
+
+        <div class="pay-fields">
+          <div class="pay-field">
+            <span class="lbl">CVU</span>
+            <div class="pay-row">
+              <span class="pay-val" id="cvu">0000177502584005927800</span>
+              <button class="copybtn" type="button" data-copy="cvu" aria-label="Copiar CVU">Copiar</button>
+            </div>
+          </div>
+          <div class="pay-field">
+            <span class="lbl">Alias</span>
+            <div class="pay-row">
+              <span class="pay-val" id="alias">501.20458847798</span>
+              <button class="copybtn" type="button" data-copy="alias" aria-label="Copiar alias">Copiar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pay-holder">
+          <span class="k">Para arrancar</span>
+          <span class="v">USD 125 — 1ª cuota &nbsp;·&nbsp; o USD 250 en pago único</span>
+        </div>
+      </div>
+
+      <div class="pay-steps rv d2">
+        <div class="pay-step">
+          <span class="n">1</span>
+          <div>
+            <b>Transferís la seña</b>
+            <span>Copiás el CVU o el alias con un toque y hacés la transferencia desde tu banco o billetera.</span>
+          </div>
+        </div>
+        <div class="pay-step">
+          <span class="n">2</span>
+          <div>
+            <b>Me mandás el comprobante</b>
+            <span>Una captura por WhatsApp alcanza. Confirmo la recepción en el momento.</span>
+          </div>
+        </div>
+        <div class="pay-step">
+          <span class="n">3</span>
+          <div>
+            <b>Arrancamos ese mismo día</b>
+            <span>Relevamos cómo trabajás, definimos la carga inicial y empieza el desarrollo de tu sistema.</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="pay-note rv d3">
+        <b>Sin sorpresas:</b> el saldo se abona contra entrega, con el sistema funcionando y online. El mantenimiento mensual es opcional y se define después, recién cuando ya lo estés usando.
+      </p>
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer>
     <div class="wrap">
@@ -586,6 +701,33 @@
       const pio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting&&!done){done=true;run();pio.disconnect();}});},{threshold:.5});
       pio.observe(pn);
     }
+
+    /* Copiar datos de pago */
+    const legacyCopy=(txt)=>{
+      const ta=document.createElement('textarea');
+      ta.value=txt;ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;top:-9999px;opacity:0';
+      document.body.appendChild(ta);ta.select();
+      let ok=false;try{ok=document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);return ok;
+    };
+    document.querySelectorAll('.copybtn').forEach(btn=>{
+      btn.addEventListener('click',async()=>{
+        const el=document.getElementById(btn.dataset.copy);
+        if(!el)return;
+        const txt=el.textContent.trim();
+        let ok=false;
+        try{
+          if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);ok=true;}
+          else{ok=legacyCopy(txt);}
+        }catch(e){ok=legacyCopy(txt);}
+        const prev=btn.textContent;
+        btn.textContent=ok?'✓ Copiado':'Copiá a mano';
+        btn.classList.toggle('ok',ok);
+        clearTimeout(btn._t);
+        btn._t=setTimeout(()=>{btn.textContent=prev;btn.classList.remove('ok');},1900);
+      });
+    });
   </script>
 </body>
 </html>

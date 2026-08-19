@@ -61,6 +61,9 @@ Está construida como una landing editorial de estética premium (paleta negro /
 ├─────────────────────────────────────────────────────┤
 │  ANTES / DESPUÉS · comparativa a dos columnas       │
 ├─────────────────────────────────────────────────────┤
+│  MÉTODO DE PAGO · CVU y alias con botón de copiar   │
+│  + los 3 pasos para arrancar                        │
+├─────────────────────────────────────────────────────┤
 │  FOOTER                                             │
 └─────────────────────────────────────────────────────┘
 ```
@@ -128,9 +131,9 @@ Dentro de `index.html`:
 | Líneas aprox. | Bloque | Contenido |
 |---|---|---|
 | 1–10 | `<head>` | Meta tags, preconnect y carga de Google Fonts |
-| 11–275 | `<style>` | Design tokens, layout, componentes y media queries |
-| 277–552 | `<body>` | Barra de marca, hero, secciones y footer |
-| 554–591 | `<script>` | Año dinámico, scroll reveal, tabs y contador de precio |
+| 11–312 | `<style>` | Design tokens, layout, componentes y media queries |
+| 314–663 | `<body>` | Barra de marca, hero, secciones y footer |
+| 665–728 | `<script>` | Año dinámico, scroll reveal, tabs, contador de precio y copiado de datos de pago |
 
 ---
 
@@ -152,6 +155,7 @@ Dentro de `index.html`:
 - `.rv` → elementos que aparecen al entrar en viewport (con delays escalonados `.d1`–`.d4`)
 - `.tabbtn` / `.tabpane` → alternancia entre *CRM interno* y *Web pública*
 - `#priceNum` → el precio cuenta de 0 a 250 con easing cúbico, una sola vez, al ser visible
+- `.copybtn[data-copy]` → copia el CVU o el alias al portapapeles y confirma con un ✓ durante 1,9 s. Usa la Clipboard API y cae a `execCommand('copy')` si el contexto no es seguro (por ejemplo al abrir el archivo con `file://`)
 
 ---
 
@@ -166,7 +170,11 @@ Dentro de `index.html`:
 | 5 | **Diferenciales** | Ocho funcionalidades que "una plantilla barata no te da" |
 | 6 | **La inversión** | Precio único, planes de mantenimiento y paquete de expansión |
 | 7 | **Antes / Después** | Comparativa directa: trabajar sin sistema vs. con SystemSRC |
-| 8 | **Footer** | Cierre de marca |
+| 8 | **Método de pago** | El cierre: datos de transferencia con botón de copiar y los 3 pasos para arrancar |
+| 9 | **Footer** | Cierre de marca |
+
+La sección de pago tiene ancla propia (`#pago`), así que se puede linkear directo desde WhatsApp:
+`https://<usuario>.github.io/Sistema-inmobiliario-SysSRC/#pago`
 
 ---
 
@@ -193,6 +201,15 @@ El número grande está en el markup y se anima hasta el valor de su `data-to`. 
 ```
 
 Los importes de las cuotas, los planes de mantenimiento y el paquete de expansión son texto plano dentro de sus tarjetas — se editan directamente.
+
+### Cambiar los datos de cobro
+
+Están en la sección `#pago`. El botón de copiar lee el `textContent` del elemento cuyo `id` coincide con su `data-copy`, así que **alcanza con editar el texto visible** — no hay que tocar el JS:
+
+```html
+<span class="pay-val" id="cvu">0000177502584005927800</span>
+<span class="pay-val" id="alias">501.20458847798</span>
+```
 
 ### Cambiar las tipografías
 
@@ -245,6 +262,8 @@ Lo que la propuesta le ofrece al cliente inmobiliario:
 El **paquete de expansión** agrega automatización de Instagram, WhatsApp Business API, tasación automática estimada, reportes avanzados con IA y portal para propietarios.
 
 > Los valores son los que están cargados hoy en `index.html`. Si cambia la propuesta comercial, se editan ahí.
+
+**Cómo se cobra:** la sección *Método de pago* cierra la propuesta con el CVU y el alias listos para copiar de un toque, y el circuito en tres pasos — transferencia de la 1ª cuota (USD 125) o del pago único, envío del comprobante, y arranque del desarrollo ese mismo día. El saldo se abona contra entrega.
 
 ---
 
