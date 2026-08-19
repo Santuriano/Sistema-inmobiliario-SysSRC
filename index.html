@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SystemSRC · Sistema CRM + Web para tu Inmobiliaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0b0b0c; --charcoal:#121214; --char2:#17171a; --char3:#1e1e22;
+    --paper:#f6f4ef; --paper2:#ffffff; --beige:#efe9dd;
+    --ink:#1a1815; --ink-soft:#3c3a35; --muted:#8a857c; --muted-d:#6d6a63;
+    --gold:#c8a24a; --gold-soft:#dcbc82; --gold-deep:#a9852f; --gold-dim:rgba(200,162,74,.14);
+    --line:rgba(20,18,15,.10); --line-d:rgba(255,255,255,.08); --line-d2:rgba(255,255,255,.14);
+    --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+    --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --shadow:0 40px 90px -50px rgba(0,0,0,.55);
+    --shadow-soft:0 20px 60px -40px rgba(0,0,0,.35);
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .narrow{max-width:920px}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.1;letter-spacing:.005em}
+  .eyebrow{font-family:var(--sans);font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;font-weight:600;color:var(--gold-deep)}
+  .gold{color:var(--gold)}
+  .rule{width:58px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);border:0}
+  .rule.c{margin-left:auto;margin-right:auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+  /* Reveal */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+  /* Brand bar */
+  .brand{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s var(--ease),border-color .4s var(--ease),backdrop-filter .4s}
+  .brand.solid{background:rgba(11,11,12,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-d)}
+  .brand .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand-name{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+  .brand-name .mk{width:34px;height:34px;border:1px solid var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:var(--serif);font-weight:700;font-size:.95rem}
+  .brand-name b{font-family:var(--serif);font-weight:600;font-size:1.08rem;letter-spacing:.01em}
+  .brand-name b small{font-family:var(--sans);display:block;font-size:.56rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin-top:1px}
+  .brand .tag{color:#b6b1a6;font-size:.74rem;letter-spacing:.06em}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--black);color:#fff;overflow:hidden;padding:120px 0 90px}
+  .hero-bg{position:absolute;inset:0;background:
+     radial-gradient(120% 90% at 82% 8%,rgba(200,162,74,.16),transparent 55%),
+     radial-gradient(100% 80% at 12% 100%,rgba(255,255,255,.05),transparent 60%),
+     linear-gradient(150deg,#0b0b0c 0%,#121214 55%,#191a1d 100%)}
+  .hero-bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(80% 70% at 70% 20%,#000,transparent 75%)}
+  .hero-photo{position:absolute;right:-6%;top:0;bottom:0;width:52%;background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1400&auto=format&fit=crop') center/cover;opacity:.16;mask-image:linear-gradient(90deg,transparent,#000 60%);filter:grayscale(.3) contrast(1.05)}
+  .hero .wrap{position:relative;z-index:2}
+  .hero-inner{max-width:760px}
+  .hero .kick{display:flex;align-items:center;gap:14px;color:var(--gold-soft);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;font-weight:600;margin-bottom:26px}
+  .hero .kick i{display:block;width:34px;height:1px;background:var(--gold)}
+  .hero h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:600;letter-spacing:-.01em;line-height:1.02}
+  .hero h1 em{font-style:italic;color:var(--gold-soft)}
+  .hero .lead{margin:26px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(1.35rem,3.4vw,2rem);color:#efe9dd;line-height:1.28;max-width:20ch}
+  .hero .lead b{font-style:normal;font-weight:600}
+  .hero .sub{margin-top:26px;font-size:clamp(1rem,2.2vw,1.12rem);color:#c7c2b8;max-width:56ch;font-weight:300}
+  .hero .badge{display:inline-flex;align-items:center;gap:9px;margin-top:34px;padding:9px 16px;border:1px solid var(--line-d2);border-radius:999px;font-size:.82rem;color:#d8d3c8;background:rgba(255,255,255,.02)}
+  .hero .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--gold-dim)}
+  .scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;color:#8f8a80;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:9px}
+  .scrollcue span{width:1px;height:40px;background:linear-gradient(#8f8a80,transparent);animation:cue 2.2s infinite}
+  @keyframes cue{0%{opacity:.2;transform:scaleY(.4)}50%{opacity:1}100%{opacity:.2;transform:scaleY(.4)}}
+
+  section{position:relative}
+  .band{padding:96px 0}
+  .band.dark{background:var(--charcoal);color:#efe9dd}
+  .band.paper{background:var(--paper)}
+  .band.beige{background:linear-gradient(180deg,var(--paper),var(--beige))}
+  .sec-head{max-width:60ch}
+  .sec-head .eyebrow{display:block;margin-bottom:14px}
+  .sec-head h2{font-size:clamp(1.9rem,4.6vw,3rem);font-weight:600}
+  .band.dark .sec-head h2{color:#fff}
+  .sec-head p{margin-top:14px;color:var(--muted-d);font-size:1.02rem;font-weight:300}
+  .band.dark .sec-head p{color:#b6b1a6}
+
+  /* PROBLEMA — editorial numbered */
+  .pains{margin-top:40px;border-top:1px solid var(--line)}
+  .pain{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:26px 8px;border-bottom:1px solid var(--line);transition:background .4s var(--ease),padding .4s var(--ease);cursor:default}
+  .pain:hover{background:rgba(200,162,74,.05);padding-left:20px}
+  .pain .num{font-family:var(--serif);font-size:2.8rem;font-weight:600;color:transparent;-webkit-text-stroke:1px var(--gold-deep);line-height:1;transition:color .4s var(--ease)}
+  .pain:hover .num{color:var(--gold)}
+  .pain h3{font-size:1.3rem;font-weight:600;margin-bottom:3px}
+  .pain p{color:var(--muted-d);font-size:.96rem;font-weight:300;max-width:60ch}
+
+  /* ALCANCE — tabs */
+  .tabs{margin-top:36px}
+  .tabbar{display:inline-flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:var(--paper2);box-shadow:var(--shadow-soft)}
+  .tabbtn{font-family:var(--sans);border:0;background:transparent;color:var(--muted-d);font-weight:600;font-size:.9rem;letter-spacing:.02em;padding:11px 22px;border-radius:999px;cursor:pointer;transition:.3s var(--ease)}
+  .tabbtn.on{background:var(--ink);color:#fff}
+  .tabpane{display:none;margin-top:30px}
+  .tabpane.on{display:block;animation:fade .5s var(--ease)}
+  @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .pane-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+  .pane-head h3{font-size:1.7rem}
+  .pane-head .lead{color:var(--muted-d);font-weight:300}
+  .flist{margin-top:22px;display:grid;grid-template-columns:1fr;gap:2px}
+  .fitem{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:flex-start;padding:18px 14px;border-radius:12px;transition:background .35s var(--ease),transform .35s var(--ease)}
+  .fitem:hover{background:var(--paper2);transform:translateX(4px);box-shadow:var(--shadow-soft)}
+  .fitem .ic{width:44px;height:44px;border-radius:11px;background:var(--gold-dim);color:var(--gold-deep);display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+  .fitem b{font-weight:600;font-size:1.02rem}
+  .fitem span{display:block;color:var(--muted-d);font-size:.92rem;font-weight:300;margin-top:2px}
+
+  /* PREMIUM — asymmetric */
+  .prem-grid{margin-top:44px;display:grid;grid-template-columns:1fr;gap:16px}
+  .pcard{position:relative;border:1px solid var(--line-d);border-radius:18px;padding:26px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));overflow:hidden;transition:transform .5s var(--ease),border-color .5s var(--ease),box-shadow .5s var(--ease)}
+  .pcard::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 100% at 100% 0,rgba(200,162,74,.14),transparent 60%);opacity:0;transition:opacity .5s var(--ease)}
+  .pcard:hover{transform:translateY(-6px);border-color:var(--line-d2);box-shadow:0 40px 80px -50px rgba(0,0,0,.7)}
+  .pcard:hover::before{opacity:1}
+  .pcard .ic{width:46px;height:46px;border-radius:12px;border:1px solid var(--line-d2);display:flex;align-items:center;justify-content:center;color:var(--gold-soft);font-size:1.2rem;margin-bottom:16px}
+  .pcard h4{font-size:1.28rem;color:#fff;font-weight:600;position:relative}
+  .pcard p{margin-top:8px;color:#bdb8ae;font-size:.94rem;font-weight:300;position:relative}
+  .pcard p em{font-style:normal;color:var(--gold-soft);font-weight:500}
+  .pcard.big{padding:34px}
+  .pcard.big h4{font-size:1.7rem}
+  .pcard.big .ic{width:54px;height:54px;font-size:1.5rem}
+
+  /* PRICING */
+  .price-hero{margin-top:10px;display:grid;grid-template-columns:1fr;gap:0;background:var(--paper2);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+  .ph-main{padding:46px 40px;position:relative;background:
+     radial-gradient(120% 120% at 100% 0,rgba(200,162,74,.10),transparent 60%),var(--paper2)}
+  .ph-main .tagp{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-deep);font-weight:700}
+  .ph-title{font-size:1.5rem;margin:10px 0 4px}
+  .ph-desc{color:var(--muted-d);font-weight:300;max-width:44ch}
+  .amount{display:flex;align-items:flex-start;gap:12px;margin-top:26px}
+  .amount .cur{font-family:var(--serif);font-size:1.7rem;color:var(--muted-d);margin-top:14px;font-weight:600}
+  .amount .big{font-family:var(--serif);font-weight:700;font-size:clamp(5rem,17vw,8.5rem);line-height:.86;color:var(--ink);letter-spacing:-.02em}
+  .amount .side{margin-top:12px}
+  .amount .side .once{display:block;font-weight:700;letter-spacing:.02em;font-size:1rem}
+  .amount .side .thin{display:block;color:var(--muted-d);font-size:.82rem;font-weight:300}
+  .cuotas{margin-top:22px;display:inline-flex;align-items:center;gap:14px;padding:14px 18px;border:1px dashed rgba(200,162,74,.5);border-radius:14px;background:var(--gold-dim)}
+  .cuotas .lbl{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);font-weight:700}
+  .cuotas .cu{font-family:var(--serif);font-weight:700;font-size:1.4rem;color:var(--ink)}
+  .cuotas .plus{color:var(--gold-deep);font-weight:700;font-size:1.1rem}
+  .ph-inc{padding:34px 40px;border-top:1px solid var(--line);background:#fbfaf7;display:grid;grid-template-columns:1fr;gap:12px}
+  .ph-inc li{list-style:none;display:flex;gap:12px;align-items:flex-start;font-size:.95rem}
+  .ph-inc li .c{color:var(--gold-deep);font-weight:800}
+  .edit{margin-top:16px;font-size:.8rem;color:#7a6626;background:#fbf5e7;border:1px dashed #e3cf95;border-radius:10px;padding:10px 14px}
+
+  .maint-title{margin-top:56px;font-size:1.7rem;text-align:center}
+  .maint-sub{text-align:center;color:var(--muted-d);font-weight:300;margin-top:6px}
+  .maint{margin-top:34px;display:grid;grid-template-columns:1fr;gap:20px}
+  .tier{position:relative;background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:30px;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+  .tier:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .tier.rec{background:linear-gradient(180deg,#141416,#1c1c1f);color:#efe9dd;border:1px solid rgba(200,162,74,.4)}
+  .tier .plan{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted-d);font-weight:700}
+  .tier.rec .plan{color:var(--gold-soft)}
+  .tier .badge2{position:absolute;top:22px;right:22px;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#231a06;background:var(--gold);padding:6px 12px;border-radius:999px}
+  .tier .pname{font-size:1.5rem;margin:8px 0 12px}
+  .tier .pprice{display:flex;align-items:baseline;gap:6px;font-family:var(--serif)}
+  .tier .pprice .n{font-size:3rem;font-weight:700;color:var(--ink)}
+  .tier.rec .pprice .n{color:#fff}
+  .tier .pprice .u{font-family:var(--sans);font-size:.9rem;color:var(--muted-d);font-weight:500}
+  .tier.rec .pprice .u{color:#b6b1a6}
+  .tier .ideal{margin:14px 0 18px;font-size:.86rem;color:var(--muted-d);border-left:2px solid var(--gold);padding-left:12px;font-weight:300}
+  .tier.rec .ideal{color:#c7c2b8}
+  .tier ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .tier ul li{display:flex;gap:11px;align-items:flex-start;font-size:.92rem;font-weight:300}
+  .tier ul li .c{flex-shrink:0;color:var(--gold-deep);font-weight:800;margin-top:1px}
+  .tier.rec ul li .c{color:var(--gold)}
+  .tier ul li b{font-weight:600}
+
+  /* EXPANSION */
+  .expand{margin-top:60px;position:relative;border-radius:24px;overflow:hidden;background:var(--black);color:#efe9dd;padding:44px 40px;border:1px solid var(--line-d)}
+  .expand::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 120% at 90% 0,rgba(200,162,74,.16),transparent 55%);pointer-events:none}
+  .ex-head{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line-d)}
+  .ex-head h3{font-size:2rem;color:#fff}
+  .ex-head p{color:#b6b1a6;font-weight:300;max-width:48ch;margin-top:6px}
+  .ex-price{position:relative;text-align:right;flex-shrink:0}
+  .ex-price .n{font-family:var(--serif);font-weight:700;font-size:2.6rem;color:var(--gold-soft);line-height:1}
+  .ex-price .t{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#9c968b;font-weight:600}
+  .ex-grid{position:relative;margin-top:26px;display:grid;grid-template-columns:1fr;gap:14px}
+  .ex-item{border:1px solid var(--line-d);border-radius:14px;padding:18px;background:rgba(255,255,255,.02);transition:transform .45s var(--ease),border-color .45s var(--ease),background .45s var(--ease)}
+  .ex-item:hover{transform:translateY(-4px);border-color:rgba(200,162,74,.4);background:rgba(200,162,74,.05)}
+  .ex-item .ic{color:var(--gold-soft);font-size:1.1rem;margin-bottom:8px}
+  .ex-item b{display:block;color:#fff;font-weight:600;font-size:1rem;margin-bottom:3px}
+  .ex-item span{color:#b6b1a6;font-size:.88rem;font-weight:300}
+
+  /* COMPARISON */
+  .cmp{margin-top:40px;display:grid;grid-template-columns:1fr;gap:18px}
+  .cmp-col{border-radius:20px;padding:26px;border:1px solid var(--line)}
+  .cmp-col.no{background:var(--paper2)}
+  .cmp-col.yes{background:linear-gradient(180deg,#141416,#1b1b1e);color:#efe9dd;border-color:rgba(200,162,74,.3)}
+  .cmp-col .ch{display:flex;align-items:center;gap:12px;padding-bottom:16px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+  .cmp-col.yes .ch{border-color:var(--line-d)}
+  .cmp-col .ch .mark{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem}
+  .cmp-col.no .ch .mark{background:#efe9dd;color:#9a9186}
+  .cmp-col.yes .ch .mark{background:var(--gold);color:#231a06}
+  .cmp-col .ch h4{font-size:1.15rem;letter-spacing:.02em}
+  .cmp-col.no .ch h4{color:var(--muted-d)}
+  .cmp-col.yes .ch h4{color:#fff}
+  .cmp-col ul{list-style:none;display:flex;flex-direction:column}
+  .cmp-col li{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px dashed var(--line);font-size:.93rem;font-weight:300}
+  .cmp-col.yes li{border-color:var(--line-d)}
+  .cmp-col li:last-child{border-bottom:0}
+  .cmp-col li .s{flex-shrink:0;font-weight:800}
+  .cmp-col.no li .s{color:#b58a7e}
+  .cmp-col.yes li .s{color:var(--gold)}
+  .cmp-col li b{display:block;font-weight:300}
+
+  /* FOOTER */
+  footer{background:var(--black);color:#8f8a80;padding:70px 0 46px;text-align:center}
+  footer .fmk{display:inline-flex;align-items:center;gap:12px;color:#fff;margin-bottom:16px}
+  footer .fmk .mk{width:36px;height:36px;border:1px solid var(--gold);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:var(--serif);font-weight:700}
+  footer .fname{font-family:var(--serif);font-size:1.6rem;color:#fff;font-weight:600}
+  footer .fname small{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin-top:2px}
+  footer .fline{max-width:46ch;margin:10px auto 0;font-size:.9rem;font-weight:300;color:#a09a8f}
+  footer .fdiv{width:60px;height:1px;background:var(--line-d2);margin:28px auto}
+  footer .copy{font-size:.76rem;color:#6b665e;letter-spacing:.04em}
+
+  @media(min-width:760px){
+    .flist{grid-template-columns:1fr 1fr;gap:2px 26px}
+    .maint{grid-template-columns:1fr 1fr}
+    .ex-grid{grid-template-columns:1fr 1fr}
+    .cmp{grid-template-columns:1fr 1fr}
+    .aisec{grid-template-columns:1.05fr .95fr}
+    .price-hero{grid-template-columns:1fr}
+    .ph-inc{grid-template-columns:1fr 1fr}
+    .prem-grid{grid-template-columns:repeat(6,1fr)}
+    .pcard{grid-column:span 3}
+    .pcard.big{grid-column:span 3}
+    .pcard.w2{grid-column:span 2}
+  }
+  @media(min-width:760px){
+    .prem-grid{grid-auto-flow:dense}
+    .pcard.feat-1{grid-column:span 4}
+    .pcard.feat-2{grid-column:span 2}
+    .pcard.s3{grid-column:span 2}
+  }
+
+  /* ── AGENTE IA (flagship) ── */
+  .aisec{display:grid;grid-template-columns:1fr;gap:44px;align-items:center;margin-top:8px}
+  .ai-copy .eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px}
+  .ai-copy .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--gold-dim)}
+  .ai-copy h2{font-size:clamp(1.9rem,4.6vw,3rem);color:#fff}
+  .ai-copy .lead{margin-top:14px;color:#c7c2b8;font-weight:300;font-size:1.05rem;max-width:52ch}
+  .ai-ben{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:16px}
+  .ai-ben li{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:flex-start}
+  .ai-ben .ic{width:42px;height:42px;border-radius:12px;border:1px solid var(--line-d2);display:flex;align-items:center;justify-content:center;color:var(--gold-soft);font-size:1.1rem;flex-shrink:0}
+  .ai-ben b{color:#fff;font-weight:600;font-size:1rem}
+  .ai-ben span{display:block;color:#b6b1a6;font-size:.9rem;font-weight:300;margin-top:2px}
+  .ai-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .ai-stat{border:1px solid var(--line-d);border-radius:14px;padding:14px 18px;background:rgba(255,255,255,.02)}
+  .ai-stat .n{font-family:var(--serif);font-weight:700;font-size:1.6rem;color:var(--gold-soft);line-height:1}
+  .ai-stat .t{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#9c968b;margin-top:5px}
+
+  .chatwin{border-radius:24px;overflow:hidden;border:1px solid var(--line-d2);background:#0e0e10;box-shadow:0 60px 110px -55px rgba(0,0,0,.85);max-width:400px;margin:0 auto;width:100%}
+  .chat-head{display:flex;align-items:center;gap:12px;padding:16px 18px;background:linear-gradient(180deg,#18181b,#141416);border-bottom:1px solid var(--line-d)}
+  .chat-av{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 30% 28%,var(--gold-soft),var(--gold-deep));display:flex;align-items:center;justify-content:center;color:#231a06;font-family:var(--serif);font-weight:700;font-size:1.25rem;flex-shrink:0}
+  .chat-head .who b{color:#fff;font-size:.98rem;display:block;line-height:1.2}
+  .chat-head .who span{color:#9aa0a6;font-size:.75rem;display:flex;align-items:center;gap:6px;margin-top:1px}
+  .chat-head .who span i{width:6px;height:6px;border-radius:50%;background:#5fbf8a;display:inline-block}
+  .chat-body{padding:18px 15px;display:flex;flex-direction:column;gap:9px;background:
+     linear-gradient(180deg,#0b0b0c,#0d0d0f)}
+  .bubble{max-width:82%;padding:10px 13px;border-radius:15px;font-size:.87rem;line-height:1.42;font-weight:300;position:relative}
+  .bubble.in{align-self:flex-start;background:#1f1f23;color:#e7e3da;border-bottom-left-radius:5px}
+  .bubble.out{align-self:flex-end;background:#2a2410;color:#f4ecd6;border:1px solid rgba(200,162,74,.32);border-bottom-right-radius:5px}
+  .bubble .t{display:block;text-align:right;font-size:.6rem;color:#8f8a80;margin-top:4px}
+  .bubble.link{align-self:flex-end;background:rgba(200,162,74,.14);border:1px solid rgba(200,162,74,.4);color:var(--gold-soft);font-weight:500}
+  .typing{align-self:flex-start;background:#1f1f23;border-radius:15px;padding:12px 15px;display:inline-flex;gap:5px;margin-top:2px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#8f8a80;animation:blink 1.3s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+
+  <!-- BRAND BAR -->
+  <div class="brand" id="brand">
+    <div class="wrap">
+      <a href="#top" class="brand-name">
+        <span class="mk">S</span>
+        <b>SystemSRC<small>Sistemas inmobiliarios</small></b>
+      </a>
+      <span class="tag">Sistema CRM + Web · hecho a medida</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="hero-photo"></div>
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="kick rv in"><i></i> SystemSRC · Sistemas para inmobiliarias</div>
+        <h1 class="rv in d1">Sistema <em>CRM + Web</em><br>para tu Inmobiliaria</h1>
+        <p class="lead rv in d2"><b>Dejá de perder clientes</b> entre el Excel y el WhatsApp.</p>
+        <p class="sub rv in d3">Un solo sistema que ordena tus consultas, muestra tus propiedades en una web profesional y suma un <b style="color:#efe9dd">asesor de IA que responde tu WhatsApp las 24 horas</b>. CRM, web y asistente: trabajan como uno.</p>
+        <span class="badge rv in d4"><span class="dot"></span> Sistema propio, hecho a medida — no es una plantilla ni un alquiler mensual eterno.</span>
+      </div>
+    </div>
+    <div class="scrollcue"><span></span>Scroll</div>
+  </header>
+
+  <!-- PROBLEMA -->
+  <section class="band paper">
+    <div class="wrap narrow">
+      <div class="sec-head rv">
+        <span class="eyebrow">El día a día hoy</span>
+        <h2>Cada consulta que se enfría es una venta que se va a la competencia</h2>
+        <p>Si trabajás sin un sistema, probablemente esto te suene.</p>
+      </div>
+      <div class="pains">
+        <div class="pain rv"><div class="num">01</div><div><h3>Leads perdidos</h3><p>Consultas de WhatsApp que quedan sin responder o se pierden en el chat entre 200 mensajes.</p></div></div>
+        <div class="pain rv"><div class="num">02</div><div><h3>Seguimiento a mano</h3><p>Te acordás "a dedo" de a quién llamar. Sin recordatorios, el que no insiste, pierde.</p></div></div>
+        <div class="pain rv"><div class="num">03</div><div><h3>Web desactualizada (o sin web)</h3><p>Propiedades vendidas que siguen publicadas, o directamente mandás fotos sueltas por chat.</p></div></div>
+        <div class="pain rv"><div class="num">04</div><div><h3>Cero números</h3><p>No sabés cuántos clientes entraron este mes, qué propiedad genera más interés, ni qué agente cierra más.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENTE IA (flagship) -->
+  <section class="band dark" style="background:linear-gradient(180deg,#0e0e10,#161619)">
+    <div class="wrap">
+      <div class="aisec">
+        <div class="ai-copy">
+          <span class="eyebrow gold rv" style="color:var(--gold-soft)"><span class="dot"></span> El corazón del sistema · Inteligencia Artificial</span>
+          <h2 class="rv d1">Un asesor de IA que atiende tu WhatsApp las 24 horas</h2>
+          <p class="lead rv d2">No es un chatbot de respuestas robóticas. Es un asistente entrenado con <b style="color:#efe9dd;font-weight:600">tu</b> forma de atender: conversa, califica al interesado y te lo pasa listo — de día, de noche y el fin de semana.</p>
+          <ul class="ai-ben rv d2">
+            <li><span class="ic">◔</span><div><b>Responde al instante, siempre</b><span>Ningún cliente espera. Contesta en segundos aunque estés durmiendo o con otro cliente.</span></div></li>
+            <li><span class="ic">⌗</span><div><b>Califica y te deja el lead listo</b><span>Averigua qué busca, zona y presupuesto, y lo carga solo en tu CRM con todos los datos.</span></div></li>
+            <li><span class="ic">▣</span><div><b>Comparte tu catálogo automáticamente</b><span>Le manda al cliente tus propiedades en la web, con fotos y precios, sin llenarte el chat.</span></div></li>
+            <li><span class="ic">⌘</span><div><b>Vos le consultás tu catálogo por chat</b><span>"¿Qué casas tengo en Rivadavia?" — y te responde al toque con lo que tenés cargado.</span></div></li>
+          </ul>
+          <div class="ai-stats rv d3">
+            <div class="ai-stat"><div class="n">24/7</div><div class="t">Atención sin pausa</div></div>
+            <div class="ai-stat"><div class="n">&lt; 1 min</div><div class="t">Tiempo de respuesta</div></div>
+            <div class="ai-stat"><div class="n">0</div><div class="t">Consultas sin responder</div></div>
+          </div>
+        </div>
+        <div class="rv d2">
+          <div class="chatwin">
+            <div class="chat-head">
+              <div class="chat-av">T</div>
+              <div class="who"><b>Tyna · Asistente IA</b><span><i></i> en línea · responde al instante</span></div>
+            </div>
+            <div class="chat-body">
+              <div class="bubble in">Hola! Tienen casas en venta en Rivadavia?<span class="t">21:47</span></div>
+              <div class="bubble out">¡Hola! 👋 Sí, tenemos varias en Rivadavia. Te paso el catálogo para que las veas con fotos y precios 👇<span class="t">21:47</span></div>
+              <div class="bubble link">🔗 Ver propiedades en Rivadavia</div>
+              <div class="bubble in">Busco 3 dormitorios, hasta USD 90.000<span class="t">21:48</span></div>
+              <div class="bubble out">Perfecto, tomo tu búsqueda 📝 ¿A qué nombre te contacto para pasarte las que mejor encajan?<span class="t">21:48</span></div>
+              <div class="typing"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALCANCE -->
+  <section class="band beige">
+    <div class="wrap narrow">
+      <div class="sec-head rv">
+        <span class="eyebrow">Alcance base</span>
+        <h2>Qué incluye el sistema</h2>
+        <p>Todo esto viene incluido en el precio base, funcionando y listo para usar el primer día.</p>
+      </div>
+      <div class="tabs rv">
+        <div class="tabbar" role="tablist">
+          <button class="tabbtn on" data-tab="crm">CRM interno</button>
+          <button class="tabbtn" data-tab="web">Web pública</button>
+        </div>
+
+        <div class="tabpane on" id="tab-crm">
+          <div class="pane-head"><h3>Tu centro de comando de ventas</h3><span class="lead">— la parte privada, para vos y tu equipo</span></div>
+          <hr class="rule">
+          <div class="flist">
+            <div class="fitem"><span class="ic">◧</span><div><b>Pipeline de clientes</b><span>Cada consulta pasa por etapas (nuevo, contactado, visita, oferta, cerrado) y ves dónde está cada uno.</span></div></div>
+            <div class="fitem"><span class="ic">▦</span><div><b>Ficha de propiedad completa</b><span>Fotos, videos, documentos y datos, todo en un solo lugar.</span></div></div>
+            <div class="fitem"><span class="ic">◔</span><div><b>Agenda y tareas</b><span>Recordatorios de a quién llamar y cuándo, para que ninguna consulta se enfríe.</span></div></div>
+            <div class="fitem"><span class="ic">⚑</span><div><b>Propietarios y colegas</b><span>Sabés de quién es cada propiedad y cómo se reparte la comisión.</span></div></div>
+            <div class="fitem"><span class="ic">◇</span><div><b>Usuarios por agente</b><span>Cada uno con su acceso; vos ves todo.</span></div></div>
+          </div>
+        </div>
+
+        <div class="tabpane" id="tab-web">
+          <div class="pane-head"><h3>Tu vidriera online 24/7</h3><span class="lead">— la cara visible, para tus clientes</span></div>
+          <hr class="rule">
+          <div class="flist">
+            <div class="fitem"><span class="ic">▣</span><div><b>Catálogo profesional</b><span>Las propiedades que cargás en el CRM aparecen solas en la web, siempre al día.</span></div></div>
+            <div class="fitem"><span class="ic">⌕</span><div><b>Buscador con filtros y mapa</b><span>El cliente encuentra por zona, precio, ambientes y tipo, sin llamarte.</span></div></div>
+            <div class="fitem"><span class="ic">❏</span><div><b>Fichas con galería de fotos</b><span>Cada propiedad con su página, pensada para mostrar y vender.</span></div></div>
+            <div class="fitem"><span class="ic">⇎</span><div><b>Comparador de propiedades</b><span>El interesado pone dos o tres lado a lado y decide más rápido.</span></div></div>
+            <div class="fitem"><span class="ic">✉</span><div><b>Formulario conectado</b><span>Cada consulta de la web entra directo a tu CRM como cliente nuevo.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREMIUM -->
+  <section class="band dark">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow gold">Lo que hace la diferencia</span>
+        <h2>Funcionalidades que una plantilla barata no te da</h2>
+        <p>Acá está el valor real: lo que convierte un "sitio lindo" en una máquina de captar y ordenar clientes.</p>
+      </div>
+      <div class="prem-grid">
+        <div class="pcard big feat-1 rv"><div class="ic">◔</div><h4>Seguimiento automático de leads</h4><p>El sistema te avisa a quién seguir. <em>Esto significa que</em> no perdés ventas por olvidarte de llamar.</p></div>
+        <div class="pcard feat-2 rv d1"><div class="ic">⚑</div><h4>Asignación por agente</h4><p>Cada consulta cae en manos de un asesor. <em>Nadie se pisa</em> y ningún cliente queda sin dueño.</p></div>
+        <div class="pcard s3 rv"><div class="ic">▤</div><h4>Dashboard de métricas</h4><p>Leads, visitas y qué propiedad interesa más. <em>Decidís con datos</em>, no con corazonadas.</p></div>
+        <div class="pcard s3 rv d1"><div class="ic">✆</div><h4>WhatsApp desde la ficha</h4><p>Contactás con un clic desde la propiedad. <em>Respondés en segundos</em>, cuando aún está caliente.</p></div>
+        <div class="pcard s3 rv d2"><div class="ic">⌗</div><h4>Formulario que precalifica</h4><p>Te llega la consulta con zona, presupuesto y qué busca. <em>Hablás solo con quien vale la pena.</em></p></div>
+        <div class="pcard feat-1 rv"><div class="ic">＋</div><h4>Carga de propiedades sin código</h4><p>Subís una propiedad nueva en menos de 3 minutos. <em>Esto significa que</em> no dependés de nadie para actualizar tu web.</p></div>
+        <div class="pcard feat-2 rv d1"><div class="ic">▢</div><h4>Diseño optimizado para fotos</h4><p>Impecable en el celular, que es donde miran. <em>Tus propiedades entran por los ojos.</em></p></div>
+        <div class="pcard rv w2" style="grid-column:span 6"><div class="ic">⛨</div><h4>SEO básico + SSL y hosting incluidos</h4><p>Configurado para que Google te encuentre y con el candado de seguridad listo. <em>Esto significa que</em> arrancás profesional, sin costos ocultos de puesta en marcha.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="band beige">
+    <div class="wrap narrow">
+      <div class="sec-head rv" style="text-align:center;margin:0 auto">
+        <span class="eyebrow" style="display:inline-block">La inversión</span>
+        <h2>Un precio claro, sin letra chica</h2>
+        <p style="margin-left:auto;margin-right:auto">Pagás una vez por el sistema. El mantenimiento mensual es opcional y lo elegís vos.</p>
+      </div>
+
+      <!-- price hero -->
+      <div class="price-hero rv" style="margin-top:44px">
+        <div class="ph-main">
+          <div class="tagp">Sistema completo · CRM + Web</div>
+          <h3 class="ph-title">Inversión inicial</h3>
+          <p class="ph-desc">Desarrollo, configuración y entrega del sistema funcionando, hecho a medida para tu inmobiliaria.</p>
+          <div class="amount">
+            <span class="cur">USD</span>
+            <span class="big" id="priceNum" data-to="250">250</span>
+            <span class="side"><span class="once">Pago único</span><span class="thin">entrega llave en mano</span></span>
+          </div>
+          <div class="cuotas">
+            <span class="lbl">o en 2 cuotas</span>
+            <span class="cu">USD 125</span><span class="plus">+</span><span class="cu">USD 125</span>
+          </div>
+        </div>
+        <ul class="ph-inc">
+          <li><span class="c">✓</span> Desarrollo completo del CRM y la web</li>
+          <li><span class="c">✓</span> Configuración inicial y carga de arranque</li>
+          <li><span class="c">✓</span> Capacitación de uso para vos y tu equipo</li>
+          <li><span class="c">✓</span> Entrega del sistema funcionando y online</li>
+          <li class="edit" style="grid-column:1/-1;display:block">✍️ Condición de cuotas editable: por defecto, 1ª al iniciar y 2ª contra entrega (o a los 15/30 días). Ajustable según acuerdo.</li>
+        </ul>
+      </div>
+
+      <!-- mantenimiento -->
+      <h3 class="maint-title rv">Mantenimiento mensual <span class="gold">— opcional</span></h3>
+      <p class="maint-sub rv">Para que el sistema siga andando sin que tengas que ocuparte. Elegís un plan o ninguno.</p>
+      <div class="maint">
+        <div class="tier rv">
+          <div class="plan">Mantenimiento</div>
+          <div class="pname">Estándar</div>
+          <div class="pprice"><span class="n">USD 10</span><span class="u">/ mes</span></div>
+          <div class="ideal">Ideal para agencias que ya tienen su equipo y solo necesitan que el sistema funcione sin interrupciones.</div>
+          <ul>
+            <li><span class="c">✓</span> Corrección de errores y bugs</li>
+            <li><span class="c">✓</span> Hosting activo y sitio siempre online</li>
+            <li><span class="c">✓</span> Actualizaciones de seguridad básicas</li>
+            <li><span class="c">✓</span> Soporte por email (respuesta en 48–72 hs)</li>
+          </ul>
+        </div>
+        <div class="tier rec rv d1">
+          <span class="badge2">Recomendado</span>
+          <div class="plan">Mantenimiento</div>
+          <div class="pname">Premium</div>
+          <div class="pprice"><span class="n">USD 15</span><span class="u">/ mes</span></div>
+          <div class="ideal">Ideal para agencias que quieren tranquilidad total y que el sistema evolucione sin pensar en costos extra por cambios chicos.</div>
+          <ul>
+            <li><span class="c">★</span> <b>Todo lo del plan Estándar</b>, y además:</li>
+            <li><span class="c">★</span> Soporte prioritario (menos de 24 hs)</li>
+            <li><span class="c">★</span> Backups automáticos semanales</li>
+            <li><span class="c">★</span> Reporte mensual de performance (leads y visitas)</li>
+            <li><span class="c">★</span> 1 ajuste o cambio de contenido por mes, sin costo extra</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- expansion -->
+      <div class="expand rv">
+        <div class="ex-head">
+          <div>
+            <span class="eyebrow gold" style="color:var(--gold-soft)">La siguiente capa</span>
+            <h3 style="margin-top:10px">Paquete de expansión</h3>
+            <p>Para agencias que ya validaron el sistema base y quieren pisar el acelerador. Se suma cuando quieras.</p>
+          </div>
+          <div class="ex-price"><div class="n">USD 300</div><div class="t">Pago único</div></div>
+        </div>
+        <div class="ex-grid">
+          <div class="ex-item"><div class="ic">◎</div><b>Automatización de Instagram</b><span>Publica solo cada propiedad nueva y responde comentarios y DMs con la info básica. Tu red trabaja aunque no estés.</span></div>
+          <div class="ex-item"><div class="ic">✆</div><b>WhatsApp Business API</b><span>Mensajes de seguimiento automáticos a quien no respondió en 24 hs. El sistema insiste por vos, con criterio.</span></div>
+          <div class="ex-item"><div class="ic">▟</div><b>Tasación automática estimada</b><span>Calculadora por m², zona y tipo. Le das un número al instante y captás el interés en el momento.</span></div>
+          <div class="ex-item"><div class="ic">✦</div><b>Reportes avanzados con IA</b><span>Resumen semanal de qué propiedades generan más interés, con sugerencias de precio y publicación.</span></div>
+          <div class="ex-item"><div class="ic">⌂</div><b>Portal para propietarios</b><span>El dueño ve visitas e interés de su propiedad sin llamarte. Menos control telefónico, más confianza.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="band paper">
+    <div class="wrap narrow">
+      <div class="sec-head rv">
+        <span class="eyebrow">El antes y el después</span>
+        <h2>Con el sistema vs. como venís trabajando</h2>
+      </div>
+      <div class="cmp">
+        <div class="cmp-col no rv">
+          <div class="ch"><span class="mark">✕</span><h4>Sin sistema</h4></div>
+          <ul>
+            <li><span class="s">✕</span><b>Una consulta nueva se pierde en el chat</b></li>
+            <li><span class="s">✕</span><b>Seguimiento de memoria, si te acordás</b></li>
+            <li><span class="s">✕</span><b>Mostrás fotos sueltas por WhatsApp</b></li>
+            <li><span class="s">✕</span><b>Actualizar una publicación depende de un tercero</b></li>
+            <li><span class="s">✕</span><b>Sabés cómo venís "a ojo"</b></li>
+            <li><span class="s">✕</span><b>Fuera de horario, la consulta espera hasta mañana</b></li>
+          </ul>
+        </div>
+        <div class="cmp-col yes rv d1">
+          <div class="ch"><span class="mark">✓</span><h4>Con SystemSRC</h4></div>
+          <ul>
+            <li><span class="s">✓</span><b>Queda registrada y asignada a un agente</b></li>
+            <li><span class="s">✓</span><b>Recordatorios automáticos de seguimiento</b></li>
+            <li><span class="s">✓</span><b>Web profesional con buscador y mapa</b></li>
+            <li><span class="s">✓</span><b>La actualizás vos, en menos de 3 minutos</b></li>
+            <li><span class="s">✓</span><b>Dashboard con leads y métricas reales</b></li>
+            <li><span class="s">✓</span><b>Un asistente de IA responde al instante, 24/7</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="fmk"><span class="mk">S</span></div>
+      <div class="fname">SystemSRC<small>Sistemas inmobiliarios</small></div>
+      <p class="fline">Sistema propio, desarrollado y mantenido a medida. No es una plantilla ni una suscripción genérica: es tu sistema, hecho para cómo trabaja tu inmobiliaria.</p>
+      <div class="fdiv"></div>
+      <div class="copy">© <span id="y"></span> SystemSRC · Tecnología para el negocio inmobiliario</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent=new Date().getFullYear();
+
+    /* Brand bar solid on scroll */
+    const brand=document.getElementById('brand');
+    const onScroll=()=>brand.classList.toggle('solid',window.scrollY>60);
+    onScroll();addEventListener('scroll',onScroll,{passive:true});
+
+    /* Scroll reveal */
+    const io=new IntersectionObserver((es)=>{
+      es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:.16,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+
+    /* Tabs (Alcance) */
+    document.querySelectorAll('.tabbtn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('.tabbtn').forEach(b=>b.classList.remove('on'));
+        document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('on'));
+        btn.classList.add('on');
+        document.getElementById('tab-'+btn.dataset.tab).classList.add('on');
+      });
+    });
+
+    /* Animated price counter */
+    const pn=document.getElementById('priceNum');
+    if(pn){
+      const to=+pn.dataset.to;let done=false;
+      const run=()=>{const t0=performance.now(),dur=1100;
+        const step=(t)=>{const p=Math.min(1,(t-t0)/dur);const e=1-Math.pow(1-p,3);
+          pn.textContent=Math.round(e*to);if(p<1)requestAnimationFrame(step);else pn.textContent=to;};
+        requestAnimationFrame(step);};
+      const pio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting&&!done){done=true;run();pio.disconnect();}});},{threshold:.5});
+      pio.observe(pn);
+    }
+  </script>
+</body>
+</html>
