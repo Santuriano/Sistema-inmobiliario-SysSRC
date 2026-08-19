@@ -160,6 +160,7 @@ Dentro de `index.html`:
 - `#priceNum` → el precio cuenta de 0 a 250 con easing cúbico, una sola vez, al ser visible
 - `.copybtn[data-copy]` → copia el CVU o el alias al portapapeles y confirma con un ✓ durante 1,9 s. Usa la Clipboard API y cae a `execCommand('copy')` si el contexto no es seguro (por ejemplo al abrir el archivo con `file://`)
 - `.calc-form` → la calculadora. Un solo `change` delegado sobre el formulario recalcula todo y repinta el panel de resultados; las filas del desglose y los bloques en cero se ocultan solos
+- `#waBtn` → el mismo ciclo de cálculo reescribe el `href` del botón de WhatsApp, así que el mensaje nunca puede quedar desfasado de lo que muestra el panel
 
 ---
 
@@ -216,6 +217,16 @@ const P = {base:250, cuota:125, exp:300, mant:{no:0,std:10,prem:15}, vps:21399, 
 ```
 
 `base` y `cuota` son el sistema (USD), `exp` el paquete de expansión (USD), `mant` los planes mensuales (USD), `vps` el servidor (ARS/mes) y `dom` el dominio (ARS/año). **Ojo:** los precios que se muestran en las tarjetas del formulario están escritos en el HTML, así que si cambiás un número acá, cambialo también en su `<span class="opt-p">`.
+
+### Cambiar el número de WhatsApp
+
+Está una sola vez, al final de la función que arma el mensaje. Va **sin `+`, sin espacios y sin guiones**, con código de país y el 9 de celular:
+
+```js
+$('waBtn').href = 'https://wa.me/5492646209711?text=' + encodeURIComponent(msg);
+```
+
+El texto del mensaje se construye en la constante `msg`, justo arriba.
 
 ### Cambiar los datos de cobro
 
@@ -295,6 +306,8 @@ La sección `#calculadora` deja que el cliente arme su combinación y vea el tot
 4. **Total del primer año** — sistema completo + 12 meses de mantenimiento + 12 de VPS + dominio
 
 Como se mezclan dos monedas, los totales se muestran **separados por moneda** en vez de inventar un tipo de cambio. Hay un campo opcional donde el cliente carga la cotización del dólar que maneja, y recién ahí aparece un total unificado en pesos.
+
+El panel cierra con dos botones: **Enviar mi presupuesto**, que abre WhatsApp con el mensaje ya redactado (el detalle de lo que eligió más las cuatro cifras), y **Ver cómo pagar**, que baja a la sección de transferencia. El mensaje se regenera con cada cambio del formulario, así que siempre coincide con lo que el cliente está viendo.
 
 **Cómo se cobra:** la sección *Método de pago* cierra la propuesta con el CVU y el alias listos para copiar de un toque, y el circuito en tres pasos — transferencia de la 1ª cuota (USD 125) o del pago único, envío del comprobante, y arranque del desarrollo ese mismo día. El saldo se abona contra entrega.
 
