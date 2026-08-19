@@ -61,6 +61,9 @@ Está construida como una landing editorial de estética premium (paleta negro /
 ├─────────────────────────────────────────────────────┤
 │  ANTES / DESPUÉS · comparativa a dos columnas       │
 ├─────────────────────────────────────────────────────┤
+│  CALCULADORA · el cliente marca opciones y ve el    │
+│  total actualizarse en vivo                         │
+├─────────────────────────────────────────────────────┤
 │  MÉTODO DE PAGO · CVU y alias con botón de copiar   │
 │  + los 3 pasos para arrancar                        │
 ├─────────────────────────────────────────────────────┤
@@ -131,9 +134,9 @@ Dentro de `index.html`:
 | Líneas aprox. | Bloque | Contenido |
 |---|---|---|
 | 1–10 | `<head>` | Meta tags, preconnect y carga de Google Fonts |
-| 11–312 | `<style>` | Design tokens, layout, componentes y media queries |
-| 314–663 | `<body>` | Barra de marca, hero, secciones y footer |
-| 665–728 | `<script>` | Año dinámico, scroll reveal, tabs, contador de precio y copiado de datos de pago |
+| 11–488 | `<style>` | Design tokens, layout, componentes y media queries |
+| 490–995 | `<body>` | Barra de marca, hero, secciones y footer |
+| 997–1125 | `<script>` | Año dinámico, scroll reveal, tabs, contador de precio, calculadora y copiado de datos de pago |
 
 ---
 
@@ -156,6 +159,7 @@ Dentro de `index.html`:
 - `.tabbtn` / `.tabpane` → alternancia entre *CRM interno* y *Web pública*
 - `#priceNum` → el precio cuenta de 0 a 250 con easing cúbico, una sola vez, al ser visible
 - `.copybtn[data-copy]` → copia el CVU o el alias al portapapeles y confirma con un ✓ durante 1,9 s. Usa la Clipboard API y cae a `execCommand('copy')` si el contexto no es seguro (por ejemplo al abrir el archivo con `file://`)
+- `.calc-form` → la calculadora. Un solo `change` delegado sobre el formulario recalcula todo y repinta el panel de resultados; las filas del desglose y los bloques en cero se ocultan solos
 
 ---
 
@@ -170,10 +174,11 @@ Dentro de `index.html`:
 | 5 | **Diferenciales** | Ocho funcionalidades que "una plantilla barata no te da" |
 | 6 | **La inversión** | Precio único, planes de mantenimiento y paquete de expansión |
 | 7 | **Antes / Después** | Comparativa directa: trabajar sin sistema vs. con SystemSRC |
-| 8 | **Método de pago** | El cierre: datos de transferencia con botón de copiar y los 3 pasos para arrancar |
-| 9 | **Footer** | Cierre de marca |
+| 8 | **Calculá tu inversión** | El cliente arma su combinación y ve el total en vivo, incluida la infraestructura |
+| 9 | **Método de pago** | El cierre: datos de transferencia con botón de copiar y los 3 pasos para arrancar |
+| 10 | **Footer** | Cierre de marca |
 
-La sección de pago tiene ancla propia (`#pago`), así que se puede linkear directo desde WhatsApp:
+Las dos secciones de cierre tienen ancla propia (`#calculadora` y `#pago`), así que se pueden linkear directo desde WhatsApp:
 `https://<usuario>.github.io/Sistema-inmobiliario-SysSRC/#pago`
 
 ---
@@ -201,6 +206,16 @@ El número grande está en el markup y se anima hasta el valor de su `data-to`. 
 ```
 
 Los importes de las cuotas, los planes de mantenimiento y el paquete de expansión son texto plano dentro de sus tarjetas — se editan directamente.
+
+### Cambiar los precios de la calculadora
+
+Todos los importes que usa la calculadora viven en **un solo objeto** al inicio de su script. Se edita ahí y el resto se recalcula solo:
+
+```js
+const P = {base:250, cuota:125, exp:300, mant:{no:0,std:10,prem:15}, vps:21399, dom:41399};
+```
+
+`base` y `cuota` son el sistema (USD), `exp` el paquete de expansión (USD), `mant` los planes mensuales (USD), `vps` el servidor (ARS/mes) y `dom` el dominio (ARS/año). **Ojo:** los precios que se muestran en las tarjetas del formulario están escritos en el HTML, así que si cambiás un número acá, cambialo también en su `<span class="opt-p">`.
 
 ### Cambiar los datos de cobro
 
@@ -261,7 +276,25 @@ Lo que la propuesta le ofrece al cliente inmobiliario:
 
 El **paquete de expansión** agrega automatización de Instagram, WhatsApp Business API, tasación automática estimada, reportes avanzados con IA y portal para propietarios.
 
+A eso se le suma la **infraestructura**, que son servicios de terceros contratados a nombre del cliente y no se pagan a SystemSRC:
+
+| Servicio | Importe | Modalidad |
+|---|---|---|
+| **VPS KVM 1** | ARS 21.399 / mes | Sin impuestos adicionales |
+| **Dominio .com** | ARS 41.399 / año | Un solo pago anual, se renueva una vez por año |
+
 > Los valores son los que están cargados hoy en `index.html`. Si cambia la propuesta comercial, se editan ahí.
+
+### La calculadora
+
+La sección `#calculadora` deja que el cliente arme su combinación y vea el total actualizarse mientras marca opciones. Devuelve cuatro cifras:
+
+1. **Para arrancar hoy** — el pago inicial del sistema (único o 1ª cuota), más expansión si la eligió, más el dominio y el primer mes de VPS
+2. **Después, todos los meses** — mantenimiento en USD y VPS en ARS
+3. **Una vez al año** — la renovación del dominio
+4. **Total del primer año** — sistema completo + 12 meses de mantenimiento + 12 de VPS + dominio
+
+Como se mezclan dos monedas, los totales se muestran **separados por moneda** en vez de inventar un tipo de cambio. Hay un campo opcional donde el cliente carga la cotización del dólar que maneja, y recién ahí aparece un total unificado en pesos.
 
 **Cómo se cobra:** la sección *Método de pago* cierra la propuesta con el CVU y el alias listos para copiar de un toque, y el circuito en tres pasos — transferencia de la 1ª cuota (USD 125) o del pago único, envío del comprobante, y arranque del desarrollo ese mismo día. El saldo se abona contra entrega.
 
@@ -270,6 +303,7 @@ El **paquete de expansión** agrega automatización de Instagram, WhatsApp Busin
 ## Compatibilidad y rendimiento
 
 - **Navegadores:** Chrome, Edge, Firefox y Safari en versiones modernas. Usa `IntersectionObserver`, `backdrop-filter` y `mask-image`, todos con soporte amplio desde 2021.
+- **Responsive:** verificado sin desborde horizontal de **320 px a 2560 px**, midiendo el `scrollWidth` real con el `overflow-x: hidden` de rescate desactivado. Los breakpoints son 380, 420, 560, 640, 760, 860 y 900 px, más uno de altura para celular acostado.
 - **Peso:** ~42 KB de HTML, más las fuentes y la imagen del hero. Carga prácticamente instantánea.
 - **Accesibilidad:** `lang="es-AR"` declarado, `prefers-reduced-motion` respetado, contraste alto entre texto y fondo en ambas paletas.
 - **Sin tracking:** no hay analytics, cookies ni scripts de terceros más allá de Google Fonts.

@@ -48,7 +48,7 @@
   .brand .tag{color:#b6b1a6;font-size:.74rem;letter-spacing:.06em}
 
   /* HERO */
-  .hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--black);color:#fff;overflow:hidden;padding:120px 0 90px}
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;background:var(--black);color:#fff;overflow:hidden;padding:120px 0 90px}
   .hero-bg{position:absolute;inset:0;background:
      radial-gradient(120% 90% at 82% 8%,rgba(200,162,74,.16),transparent 55%),
      radial-gradient(100% 80% at 12% 100%,rgba(255,255,255,.05),transparent 60%),
@@ -163,8 +163,10 @@
   .tier .ideal{margin:14px 0 18px;font-size:.86rem;color:var(--muted-d);border-left:2px solid var(--gold);padding-left:12px;font-weight:300}
   .tier.rec .ideal{color:#c7c2b8}
   .tier ul{list-style:none;display:flex;flex-direction:column;gap:12px}
-  .tier ul li{display:flex;gap:11px;align-items:flex-start;font-size:.92rem;font-weight:300}
-  .tier ul li .c{flex-shrink:0;color:var(--gold-deep);font-weight:800;margin-top:1px}
+  /* Bloque, no flex: algunos ítems mezclan <b> con texto suelto y flex los
+     separaría en dos cajas. Con el marcador absoluto, el texto fluye entero. */
+  .tier ul li{display:block;position:relative;padding-left:23px;font-size:.92rem;font-weight:300}
+  .tier ul li .c{position:absolute;left:0;top:0;color:var(--gold-deep);font-weight:800}
   .tier.rec ul li .c{color:var(--gold)}
   .tier ul li b{font-weight:600}
 
@@ -234,6 +236,7 @@
     .pcard.feat-1{grid-column:span 4}
     .pcard.feat-2{grid-column:span 2}
     .pcard.s3{grid-column:span 2}
+    .pcard.w2{grid-column:span 6}
   }
 
   /* ── AGENTE IA (flagship) ── */
@@ -269,6 +272,95 @@
   .typing i{width:7px;height:7px;border-radius:50%;background:#8f8a80;animation:blink 1.3s infinite}
   .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
   @keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+  /* ── CALCULADORA DE INVERSIÓN ── */
+  .calc{margin-top:38px;display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+  .calc-form{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .cgroup{background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow-soft)}
+  .cgroup-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 6px 12px;border-bottom:1px solid var(--line)}
+  .cgroup-h b{font-family:var(--serif);font-size:1.2rem;font-weight:600}
+  .cgroup-h .hint{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+  .opt{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:13px;align-items:start;padding:14px 6px;border-radius:12px;cursor:pointer;border-bottom:1px dashed var(--line);transition:background .3s var(--ease)}
+  .opt:last-child{border-bottom:0}
+  .opt:hover{background:rgba(200,162,74,.06)}
+  .opt.on{background:rgba(200,162,74,.09)}
+  .opt.fixed{cursor:default;background:rgba(200,162,74,.07)}
+  .opt input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:2px 0 0;border:1.5px solid #c4bdae;background:var(--paper2);cursor:pointer;flex-shrink:0;display:grid;place-content:center;transition:background .22s var(--ease),border-color .22s var(--ease)}
+  .opt input[type=checkbox]{border-radius:6px}
+  .opt input[type=radio]{border-radius:50%}
+  .opt input::after{content:"";width:9px;height:9px;border-radius:2px;background:var(--paper2);transform:scale(0);transition:transform .22s var(--ease)}
+  .opt input[type=radio]::after{border-radius:50%}
+  .opt input:checked{background:var(--gold-deep);border-color:var(--gold-deep)}
+  .opt input:checked::after{transform:scale(1)}
+  .opt input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .opt input:disabled{opacity:1;background:var(--gold-deep);border-color:var(--gold-deep);cursor:default}
+  .opt-b b{display:block;font-weight:600;font-size:.99rem;line-height:1.35}
+  .opt-b span{display:block;color:var(--muted-d);font-size:.86rem;font-weight:300;margin-top:2px}
+  .opt-p{text-align:right;font-weight:700;font-size:.95rem;white-space:nowrap;color:var(--ink)}
+  .opt-p small{display:block;font-weight:400;font-size:.7rem;color:var(--muted);letter-spacing:.04em;margin-top:1px}
+  .opt-p .free{color:var(--muted);font-weight:600}
+
+  .cnote{margin-top:16px;font-size:.83rem;color:#7a6626;background:#fbf5e7;border:1px dashed #e3cf95;border-radius:12px;padding:13px 15px;line-height:1.6}
+  .cnote b{font-weight:700}
+
+  .fx{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fbfaf7}
+  .fx label{font-size:.78rem;color:var(--muted-d);font-weight:500;letter-spacing:.02em}
+  .fx input{font-family:var(--sans);font-size:.95rem;font-weight:600;color:var(--ink);width:120px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper2)}
+  .fx input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+  .fx .fxh{font-size:.76rem;color:var(--muted);font-weight:300;flex:1;min-width:150px}
+
+  /* Panel de resultados */
+  .calc-sum{background:linear-gradient(180deg,#141416,#1c1c1f);color:#efe9dd;border:1px solid rgba(200,162,74,.34);border-radius:20px;padding:24px;box-shadow:var(--shadow);min-width:0}
+  .calc-sum .sh{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
+  .calc-sum h3{font-family:var(--serif);font-size:1.5rem;color:#fff;margin:8px 0 0}
+  .sblock{margin-top:20px;padding-top:18px;border-top:1px solid var(--line-d)}
+  .sblock .st{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#8f8a80;font-weight:700}
+  .sbig{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,7vw,2.5rem);color:#fff;line-height:1.05;margin-top:7px;word-break:break-word}
+  .sbig .u{font-family:var(--sans);font-size:.9rem;font-weight:600;color:var(--gold-soft);letter-spacing:.04em}
+  .sbig .per{font-family:var(--sans);font-size:.82rem;font-weight:400;color:#9c968b}
+  .splus{font-family:var(--serif);font-weight:700;font-size:1.35rem;color:var(--gold-soft);margin-top:4px;line-height:1.2}
+  .splus .u{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.04em}
+  .splus .per{font-family:var(--sans);font-size:.76rem;font-weight:400;color:#9c968b}
+  .sdet{list-style:none;margin-top:11px;display:flex;flex-direction:column;gap:6px}
+  .sdet li{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;font-weight:300;color:#b6b1a6}
+  .sdet li span:last-child{color:#efe9dd;font-weight:500;white-space:nowrap}
+  .sdet li.off{display:none}
+  .snone{font-size:.85rem;color:#8f8a80;font-weight:300;margin-top:7px}
+  .syear{margin-top:20px;padding:16px 18px;border-radius:14px;background:rgba(200,162,74,.11);border:1px solid rgba(200,162,74,.32)}
+  .syear .st{color:var(--gold-soft)}
+  .syear .yv{font-family:var(--serif);font-weight:700;font-size:1.5rem;color:#fff;margin-top:5px;line-height:1.25;word-break:break-word}
+  .syear .yv .u{font-family:var(--sans);font-size:.8rem;font-weight:600;color:var(--gold-soft)}
+  .syear .yfx{font-size:.82rem;color:#c7c2b8;font-weight:300;margin-top:6px}
+  .syear .yfx b{color:#fff;font-weight:600}
+  .sfoot{margin-top:16px;font-size:.78rem;color:#8f8a80;font-weight:300;line-height:1.6}
+  .scta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:18px;padding:14px 18px;border-radius:999px;background:var(--gold);color:#231a06;font-family:var(--sans);font-weight:700;font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:.3s var(--ease)}
+  .scta:hover{background:var(--gold-soft);transform:translateY(-2px)}
+  .scta:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+
+  @media(min-width:860px){
+    .calc{grid-template-columns:1.08fr .92fr;gap:26px}
+    .cgroup{padding:24px}
+    .calc-sum{padding:28px}
+  }
+  /* El panel acompaña el scroll solo si entra entero en pantalla;
+     si no, se pegaría y despegaría a mitad de camino. */
+  @media(min-width:860px) and (min-height:900px){
+    .calc-sum{position:sticky;top:84px}
+  }
+  /* En pantallas angostas el precio se lleva demasiado ancho y estrangula
+     el texto: pasa a su propia línea y el contenido usa todo el espacio. */
+  @media(max-width:420px){
+    .calc{margin-top:28px}
+    .cgroup{padding:16px}
+    .opt{grid-template-columns:20px minmax(0,1fr);padding:13px 4px}
+    .opt-p{grid-column:2;text-align:left;margin-top:7px;font-size:.92rem;white-space:normal}
+    .opt-p small{display:inline;margin:0 0 0 7px}
+    .opt-p small::before{content:"· ";color:var(--muted)}
+    .calc-sum{padding:20px 18px}
+    .fx input{width:100%}
+    .fx .fxh{min-width:100%}
+  }
 
   /* ── MÉTODO DE PAGO ── */
   .paysec{position:relative;overflow:hidden;scroll-margin-top:64px}
@@ -312,6 +404,86 @@
   @media(max-width:560px){
     .pay-row{flex-direction:column;align-items:stretch;gap:12px}
     .copybtn{justify-content:center;width:100%;padding:11px 15px}
+  }
+
+  /* ══ RESPONSIVE ══ */
+  /* Los items de grid/flex no deben tener un ancho mínimo igual a su contenido:
+     sin esto, una palabra larga fuerza el desborde de toda la fila. */
+  .pcard,.fitem,.ex-item,.tier,.cmp-col,.pain,.pay-field,.pay-step,.ai-ben li,.ph-inc li,.cmp-col li,.tier ul li{min-width:0}
+  .pcard h4,.pcard p,.fitem b,.fitem span,.ex-item b,.ex-item span,.pain h3,.pain p,
+  .ai-ben b,.ai-ben span,.pay-step b,.pay-step span,.bubble{overflow-wrap:anywhere}
+  img,video{max-width:100%;height:auto}
+
+  @media(max-width:900px){
+    .band{padding:76px 0}
+    .ph-main{padding:38px 28px}
+    .ph-inc{padding:28px 28px}
+    .expand{padding:36px 28px}
+    .maint-title{margin-top:44px}
+  }
+
+  @media(max-width:640px){
+    .wrap{padding:0 20px}
+    .band{padding:60px 0}
+    .brand .tag{display:none}
+    .hero{padding:104px 0 78px}
+    .hero .kick{gap:10px;margin-bottom:20px;letter-spacing:.24em}
+    .hero .badge{margin-top:26px}
+    .pains{margin-top:28px}
+    .pain{grid-template-columns:52px 1fr;gap:14px;padding:20px 4px}
+    .pain:hover{padding-left:4px}
+    .pain .num{font-size:2.1rem}
+    .pain h3{font-size:1.14rem}
+    .tabbar{display:flex;width:100%;padding:5px}
+    .tabbtn{flex:1;padding:11px 10px;font-size:.84rem}
+    .fitem{grid-template-columns:38px 1fr;gap:12px;padding:14px 10px}
+    .fitem .ic{width:38px;height:38px;font-size:1rem}
+    .prem-grid{margin-top:30px}
+    .pcard,.pcard.big{padding:22px}
+    .pcard.big h4{font-size:1.4rem}
+    .pcard.big .ic{width:46px;height:46px;font-size:1.2rem}
+    .price-hero{border-radius:18px}
+    .ph-main{padding:30px 20px}
+    .ph-inc{padding:24px 20px}
+    .amount{gap:8px;margin-top:20px}
+    .amount .cur{font-size:1.3rem;margin-top:8px}
+    .amount .big{font-size:clamp(3.4rem,21vw,5.6rem)}
+    .amount .side{margin-top:8px}
+    .cuotas{flex-wrap:wrap;gap:8px 12px;padding:12px 14px}
+    .tier{padding:24px 20px}
+    .tier .badge2{position:static;display:inline-block;margin:0 0 10px}
+    .tier .pprice .n{font-size:2.5rem}
+    .expand{margin-top:44px;padding:28px 20px;border-radius:18px}
+    .ex-head{align-items:flex-start}
+    .ex-head h3{font-size:1.6rem}
+    .ex-price{text-align:left}
+    .ex-price .n{font-size:2.1rem}
+    .cmp-col{padding:20px 18px}
+    .aisec{gap:32px}
+    .ai-stats{gap:10px}
+    .pay-card{padding:24px 20px}
+    footer{padding:56px 0 40px}
+  }
+
+  @media(max-width:380px){
+    .wrap{padding:0 16px}
+    .brand-name .mk{width:30px;height:30px}
+    .brand-name b{font-size:.98rem}
+    .pain{grid-template-columns:42px 1fr;gap:12px}
+    .pain .num{font-size:1.8rem}
+    .ai-ben li{grid-template-columns:36px 1fr;gap:11px}
+    .ai-ben .ic{width:36px;height:36px;font-size:1rem}
+    .ai-stat{padding:11px 13px}
+    .ai-stat .n{font-size:1.4rem}
+    .chat-av{width:36px;height:36px;font-size:1.1rem}
+    .pay-step{grid-template-columns:34px 1fr;gap:12px}
+    .pay-step .n{width:34px;height:34px;font-size:1.15rem}
+  }
+
+  /* Celular acostado: el hero no debe forzar una pantalla entera de alto */
+  @media(max-height:560px) and (orientation:landscape){
+    .hero{min-height:auto;padding:92px 0 60px}
+    .scrollcue{display:none}
   }
 </style>
 </head>
@@ -458,7 +630,7 @@
         <div class="pcard s3 rv d2"><div class="ic">⌗</div><h4>Formulario que precalifica</h4><p>Te llega la consulta con zona, presupuesto y qué busca. <em>Hablás solo con quien vale la pena.</em></p></div>
         <div class="pcard feat-1 rv"><div class="ic">＋</div><h4>Carga de propiedades sin código</h4><p>Subís una propiedad nueva en menos de 3 minutos. <em>Esto significa que</em> no dependés de nadie para actualizar tu web.</p></div>
         <div class="pcard feat-2 rv d1"><div class="ic">▢</div><h4>Diseño optimizado para fotos</h4><p>Impecable en el celular, que es donde miran. <em>Tus propiedades entran por los ojos.</em></p></div>
-        <div class="pcard rv w2" style="grid-column:span 6"><div class="ic">⛨</div><h4>SEO básico + SSL y hosting incluidos</h4><p>Configurado para que Google te encuentre y con el candado de seguridad listo. <em>Esto significa que</em> arrancás profesional, sin costos ocultos de puesta en marcha.</p></div>
+        <div class="pcard rv w2"><div class="ic">⛨</div><h4>SEO básico + SSL y hosting incluidos</h4><p>Configurado para que Google te encuentre y con el candado de seguridad listo. <em>Esto significa que</em> arrancás profesional, sin costos ocultos de puesta en marcha.</p></div>
       </div>
     </div>
   </section>
@@ -584,6 +756,162 @@
     </div>
   </section>
 
+  <!-- CALCULADORA DE INVERSIÓN -->
+  <section class="band beige calcsec" id="calculadora">
+    <div class="wrap">
+      <div class="sec-head rv" style="max-width:60ch">
+        <span class="eyebrow">Armá tu presupuesto</span>
+        <h2>Calculá tu inversión</h2>
+        <p>Marcá lo que querés incluir y mirá el total actualizarse. Sin letra chica: acá está todo lo que vas a pagar, incluido lo que no me pagás a mí.</p>
+      </div>
+
+      <div class="calc">
+        <!-- Columna de opciones -->
+        <div class="calc-form rv d1">
+
+          <div class="cgroup">
+            <div class="cgroup-h"><b>El sistema</b><span class="hint">Pago único</span></div>
+
+            <label class="opt fixed">
+              <input type="checkbox" checked disabled aria-label="Sistema completo CRM + Web, siempre incluido">
+              <span class="opt-b">
+                <b>Sistema completo · CRM + Web</b>
+                <span>La base: CRM interno, web pública y asistente de IA. Siempre incluido.</span>
+              </span>
+              <span class="opt-p">USD 250<small>llave en mano</small></span>
+            </label>
+
+            <label class="opt">
+              <input type="radio" name="modo" value="unico" checked data-calc>
+              <span class="opt-b">
+                <b>Lo pago de una vez</b>
+                <span>Abonás los USD 250 al iniciar y no queda saldo pendiente.</span>
+              </span>
+              <span class="opt-p">USD 250<small>1 pago</small></span>
+            </label>
+
+            <label class="opt">
+              <input type="radio" name="modo" value="cuotas" data-calc>
+              <span class="opt-b">
+                <b>Lo pago en 2 cuotas</b>
+                <span>USD 125 al iniciar y USD 125 contra entrega. Mismo precio final.</span>
+              </span>
+              <span class="opt-p">USD 125<small>+ USD 125 después</small></span>
+            </label>
+
+            <label class="opt">
+              <input type="checkbox" id="cExp" data-calc>
+              <span class="opt-b">
+                <b>Paquete de expansión</b>
+                <span>Instagram automático, WhatsApp Business API, tasación estimada, reportes con IA y portal para propietarios.</span>
+              </span>
+              <span class="opt-p">USD 300<small>pago único</small></span>
+            </label>
+          </div>
+
+          <div class="cgroup">
+            <div class="cgroup-h"><b>Mantenimiento mensual</b><span class="hint">Opcional</span></div>
+
+            <label class="opt">
+              <input type="radio" name="mant" value="no" data-calc>
+              <span class="opt-b">
+                <b>Sin mantenimiento</b>
+                <span>El sistema es tuyo y sigue funcionando. Si algo hace falta, lo cotizamos aparte.</span>
+              </span>
+              <span class="opt-p"><span class="free">USD 0</span><small>por mes</small></span>
+            </label>
+
+            <label class="opt">
+              <input type="radio" name="mant" value="std" checked data-calc>
+              <span class="opt-b">
+                <b>Estándar</b>
+                <span>Corrección de errores, hosting activo, actualizaciones de seguridad y soporte por email.</span>
+              </span>
+              <span class="opt-p">USD 10<small>por mes</small></span>
+            </label>
+
+            <label class="opt">
+              <input type="radio" name="mant" value="prem" data-calc>
+              <span class="opt-b">
+                <b>Premium</b>
+                <span>Todo lo del Estándar, más soporte en menos de 24 hs, backups semanales, reporte mensual y 1 cambio incluido.</span>
+              </span>
+              <span class="opt-p">USD 15<small>por mes</small></span>
+            </label>
+          </div>
+
+          <div class="cgroup">
+            <div class="cgroup-h"><b>Infraestructura</b><span class="hint">Servicios de terceros</span></div>
+
+            <label class="opt">
+              <input type="checkbox" id="cVps" checked data-calc>
+              <span class="opt-b">
+                <b>Servidor VPS KVM 1</b>
+                <span>Donde vive tu sistema: el CRM, la web y la base de datos. Necesario para que todo esté online.</span>
+              </span>
+              <span class="opt-p">ARS 21.399<small>por mes</small></span>
+            </label>
+
+            <label class="opt">
+              <input type="checkbox" id="cDom" checked data-calc>
+              <span class="opt-b">
+                <b>Dominio .com</b>
+                <span>Tu dirección en internet (tuinmobiliaria.com). Destildalo si ya tenés uno registrado.</span>
+              </span>
+              <span class="opt-p">ARS 41.399<small>por año</small></span>
+            </label>
+
+            <div class="cnote">
+              <b>Importante:</b> el VPS y el dominio <b>no me los pagás a mí</b>. Son servicios de terceros que se contratan a nombre tuyo y quedan bajo tu control. Los precios del VPS son <b>sin impuestos adicionales</b>, y el dominio es <b>un solo pago anual</b> que se renueva una vez por año.
+            </div>
+
+            <div class="fx">
+              <label for="fxIn">Cotización del dólar</label>
+              <input type="number" id="fxIn" min="0" step="1" inputmode="numeric" placeholder="Ej: 1450" aria-label="Cotización del dólar en pesos argentinos">
+              <span class="fxh">Opcional. Completala y te muestro el total unificado en pesos.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel de resultados -->
+        <aside class="calc-sum rv d2" aria-live="polite">
+          <span class="sh">Tu presupuesto</span>
+          <h3>Esto es lo que invertís</h3>
+
+          <div class="sblock">
+            <span class="st">Para arrancar hoy</span>
+            <div class="sbig"><span class="u">USD</span> <span id="rIniUsd">250</span></div>
+            <div class="splus" id="rIniArsWrap"><span class="u">+ ARS</span> <span id="rIniArs">62.798</span></div>
+            <ul class="sdet" id="rIniDet"></ul>
+          </div>
+
+          <div class="sblock">
+            <span class="st">Después, todos los meses</span>
+            <div class="sbig"><span class="u">USD</span> <span id="rMesUsd">10</span> <span class="per">/ mes</span></div>
+            <div class="splus" id="rMesArsWrap"><span class="u">+ ARS</span> <span id="rMesArs">21.399</span> <span class="per">/ mes</span></div>
+            <ul class="sdet" id="rMesDet"></ul>
+          </div>
+
+          <div class="sblock" id="rAnualWrap">
+            <span class="st">Una vez al año</span>
+            <div class="splus"><span class="u">ARS</span> <span id="rAnualArs">41.399</span> <span class="per">/ año</span></div>
+            <ul class="sdet"><li><span>Renovación del dominio .com</span><span>ARS 41.399</span></li></ul>
+          </div>
+
+          <div class="syear">
+            <span class="st">Total del primer año</span>
+            <div class="yv"><span class="u">USD</span> <span id="rAnioUsd">370</span> <span id="rAnioArsWrap"><span class="u">+ ARS</span> <span id="rAnioArs">298.187</span></span></div>
+            <div class="yfx" id="rAnioFx" hidden>Al dólar que pusiste, todo junto: <b><span id="rAnioFxVal"></span></b></div>
+          </div>
+
+          <p class="sfoot">Los montos en dólares son los del sistema y el mantenimiento. Los montos en pesos son de infraestructura de terceros, sin impuestos adicionales. El total del primer año suma 12 meses de mantenimiento y de VPS.</p>
+
+          <a href="#pago" class="scta">Ver cómo pagar</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <!-- MÉTODO DE PAGO -->
   <section class="band dark paysec" id="pago" style="background:linear-gradient(180deg,#0e0e10,#161619)">
     <div class="wrap narrow">
@@ -701,6 +1029,71 @@
       const pio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting&&!done){done=true;run();pio.disconnect();}});},{threshold:.5});
       pio.observe(pn);
     }
+
+    /* Calculadora de inversión */
+    (function(){
+      const P = {base:250, cuota:125, exp:300, mant:{no:0,std:10,prem:15}, vps:21399, dom:41399};
+      const form = document.querySelector('.calc-form');
+      if(!form) return;
+      const $ = id => document.getElementById(id);
+      const nf = n => Math.round(n).toLocaleString('es-AR');
+      const li = (t,v) => `<li><span>${t}</span><span>${v}</span></li>`;
+
+      function render(){
+        const modo = form.querySelector('input[name="modo"]:checked').value;
+        const mant = form.querySelector('input[name="mant"]:checked').value;
+        const exp = $('cExp').checked, vps = $('cVps').checked, dom = $('cDom').checked;
+
+        /* Para arrancar */
+        const baseIni = modo === 'cuotas' ? P.cuota : P.base;
+        const iniUsd = baseIni + (exp ? P.exp : 0);
+        const iniArs = (dom ? P.dom : 0) + (vps ? P.vps : 0);
+        $('rIniUsd').textContent = nf(iniUsd);
+        $('rIniArs').textContent = nf(iniArs);
+        $('rIniArsWrap').style.display = iniArs ? '' : 'none';
+        $('rIniDet').innerHTML =
+          li(modo === 'cuotas' ? 'Sistema — 1ª cuota' : 'Sistema — pago único', 'USD ' + nf(baseIni)) +
+          (exp ? li('Paquete de expansión', 'USD ' + nf(P.exp)) : '') +
+          (dom ? li('Dominio .com — 1er año', 'ARS ' + nf(P.dom)) : '') +
+          (vps ? li('VPS — primer mes', 'ARS ' + nf(P.vps)) : '');
+
+        /* Mensual */
+        const mesUsd = P.mant[mant], mesArs = vps ? P.vps : 0;
+        $('rMesUsd').textContent = nf(mesUsd);
+        $('rMesArs').textContent = nf(mesArs);
+        $('rMesArsWrap').style.display = mesArs ? '' : 'none';
+        $('rMesDet').innerHTML = (mesUsd
+          ? li('Mantenimiento ' + (mant === 'prem' ? 'Premium' : 'Estándar'), 'USD ' + nf(mesUsd))
+          : li('Sin mantenimiento', 'USD 0')) +
+          (vps ? li('Servidor VPS KVM 1', 'ARS ' + nf(P.vps)) : '');
+
+        /* Renovación anual */
+        $('rAnualWrap').style.display = dom ? '' : 'none';
+
+        /* Primer año completo */
+        const anioUsd = P.base + (exp ? P.exp : 0) + mesUsd * 12;
+        const anioArs = (vps ? P.vps * 12 : 0) + (dom ? P.dom : 0);
+        $('rAnioUsd').textContent = nf(anioUsd);
+        $('rAnioArs').textContent = nf(anioArs);
+        $('rAnioArsWrap').style.display = anioArs ? '' : 'none';
+
+        /* Unificado, solo si el cliente cargó una cotización */
+        const fx = parseFloat($('fxIn').value);
+        const fxOk = isFinite(fx) && fx > 0;
+        $('rAnioFx').hidden = !fxOk;
+        if(fxOk) $('rAnioFxVal').textContent = 'ARS ' + nf(anioUsd * fx + anioArs);
+
+        /* Resalta las opciones activas */
+        form.querySelectorAll('.opt').forEach(o=>{
+          const i = o.querySelector('input');
+          o.classList.toggle('on', !!i && i.checked && !i.disabled);
+        });
+      }
+
+      form.addEventListener('change', render);
+      $('fxIn').addEventListener('input', render);
+      render();
+    })();
 
     /* Copiar datos de pago */
     const legacyCopy=(txt)=>{
