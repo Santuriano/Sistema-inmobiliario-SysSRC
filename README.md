@@ -262,7 +262,7 @@ Lo que la propuesta le ofrece al cliente inmobiliario:
 **Web pública** — la vidriera online 24/7
 
 - Catálogo que se sincroniza solo desde el CRM
-- Buscador con filtros y mapa
+- Buscador con filtros
 - Fichas de propiedad con galería
 - Comparador de propiedades
 - Formulario que entra directo al CRM como lead
